@@ -19,6 +19,7 @@ This repository provides production-oriented skill definitions that help agents 
 
 ## Skill Catalog
 
+- `xcrawl`: Default XCrawl entry skill for direct lookup and single-URL extraction
 - `xcrawl-scrape`: Single-URL extraction and structured data workflows
 - `xcrawl-map`: Site URL discovery and scope planning workflows
 - `xcrawl-crawl`: Bulk site crawling and async result handling workflows
@@ -51,6 +52,7 @@ Skills in this repo are designed to read `XCRAWL_API_KEY` from this local file.
 
 Open one of:
 
+- `skills/xcrawl/SKILL.md`
 - `skills/xcrawl-scrape/SKILL.md`
 - `skills/xcrawl-map/SKILL.md`
 - `skills/xcrawl-crawl/SKILL.md`

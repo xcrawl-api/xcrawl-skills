@@ -19,6 +19,7 @@ XCrawl 是用于搜索、页面抓取、URL 映射与站点爬取的网页数据
 
 ## Skill 列表
 
+- `xcrawl`: 面向直接搜索 XCrawl 的默认入口 skill，默认处理单 URL 抽取
 - `xcrawl-scrape`: 单 URL 抽取与结构化数据工作流
 - `xcrawl-map`: 站点 URL 发现与范围规划工作流
 - `xcrawl-crawl`: 站点批量爬取与异步结果处理工作流
@@ -51,6 +52,7 @@ XCrawl 是用于搜索、页面抓取、URL 映射与站点爬取的网页数据
 
 打开以下任一文件：
 
+- `skills/xcrawl/SKILL.md`
 - `skills/xcrawl-scrape/SKILL.md`
 - `skills/xcrawl-map/SKILL.md`
 - `skills/xcrawl-crawl/SKILL.md`
