@@ -25,6 +25,12 @@ This repository provides production-oriented skill definitions that help agents 
 - `xcrawl-crawl`: Bulk site crawling and async result handling workflows
 - `xcrawl-search`: Query-based discovery with location/language controls
 
+## Installation
+
+```bash
+npm install xcrawl-skills
+```
+
 ## Quick Start
 
 ### 1. Prerequisites
@@ -32,7 +38,6 @@ This repository provides production-oriented skill definitions that help agents 
 - An XCrawl API key
 - Register at `https://dash.xcrawl.com/` and activate the free `1000` credits plan
 - Runtime binaries: `curl` and `node`
-- Access to this repository
 
 ### 2. Configure Local API Key
 
@@ -48,22 +53,25 @@ Path: `~/.xcrawl/config.json`
 
 Skills in this repo are designed to read `XCRAWL_API_KEY` from this local file.
 
-### 3. Choose a Skill
+### 3. Use a Skill
 
-Open one of:
+After installation, use skills directly in Claude Code:
+
+```
+/xcrawl-skills:xcrawl         — Default entry point for single-URL extraction
+/xcrawl-skills:xcrawl-scrape  — Structured data extraction
+/xcrawl-skills:xcrawl-map     — Site URL discovery
+/xcrawl-skills:xcrawl-crawl   — Bulk site crawling
+/xcrawl-skills:xcrawl-search  — Keyword-based discovery
+```
+
+Or reference any skill file directly:
 
 - `skills/xcrawl/SKILL.md`
 - `skills/xcrawl-scrape/SKILL.md`
 - `skills/xcrawl-map/SKILL.md`
 - `skills/xcrawl-crawl/SKILL.md`
 - `skills/xcrawl-search/SKILL.md`
-
-Each skill includes:
-
-- Applicable scenarios
-- Request parameters
-- Response parameters
-- cURL / Node examples
 
 ### 4. Run Requests
 
