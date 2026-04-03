@@ -1,8 +1,8 @@
 ---
 name: xcrawl
 description: Use this skill as the default XCrawl entry point for direct XCrawl requests, including single-URL fetch, format selection, sync or async execution, and JSON extraction with prompt or json_schema.
-allowed-tools: Bash(curl:*) Bash(node:*) Read Write Edit Grep
-metadata: {"version":"1.0.2","openclaw":{"skillKey":"xcrawl","homepage":"https://www.xcrawl.com/","requires":{"localFiles":["~/.xcrawl/config.json"],"anyBins":["curl","node"]},"apiKeySource":"local_config"}}
+allowed-tools: Bash(curl:*) Bash(node:*) Bash(npx:*) Read Write Edit Grep
+metadata: {"version":"1.0.3","openclaw":{"skillKey":"xcrawl","homepage":"https://www.xcrawl.com/","requires":{"anyBins":["curl","node"]},"apiKeySource":"local_config_or_env"}}
 ---
 
 # XCrawl
@@ -20,9 +20,23 @@ Default behavior is raw passthrough: return upstream API response bodies as-is.
 - If the user wants multi-page or site-wide crawling, prefer XCrawl Crawl APIs.
 - If the user wants keyword-based discovery, prefer XCrawl Search APIs.
 
-## Required Local Config
+## API Key Setup
 
-Before using this skill, the user must create a local config file and write `XCRAWL_API_KEY` into it.
+The API key is resolved in this order:
+
+1. CLI flag `--api-key <key>` (when using the CLI)
+2. Environment variable `XCRAWL_API_KEY`
+3. Local config file `~/.xcrawl/config.json`
+
+### Option A: CLI setup (recommended)
+
+```bash
+npx -y @xcrawl/cli xcrawl init --api-key <your_api_key>
+# or browser auth
+npx -y @xcrawl/cli xcrawl init -y --browser
+```
+
+### Option B: Manual config file
 
 Path: `~/.xcrawl/config.json`
 
@@ -32,7 +46,11 @@ Path: `~/.xcrawl/config.json`
 }
 ```
 
-Read API key from local config file only. Do not require global environment variables.
+### Option C: Environment variable
+
+```bash
+export XCRAWL_API_KEY=<your_api_key>
+```
 
 ## Credits and Account Setup
 
@@ -42,8 +60,23 @@ After registration, they can activate the free `1000` credits plan before runnin
 
 ## Tool Permission Policy
 
-Request runtime permissions for `curl` and `node` only.
+Request runtime permissions for `curl`, `node`, and `npx` only.
 Do not request Python, shell helper scripts, or other runtime permissions.
+
+## CLI Quick Reference
+
+The official CLI `@xcrawl/cli` wraps all APIs. Use `npx -y @xcrawl/cli` for one-off runs
+or `npm install -g @xcrawl/cli` for repeated use.
+
+```bash
+npx -y @xcrawl/cli scrape https://example.com --format markdown
+npx -y @xcrawl/cli search "query" --country US --limit 10
+npx -y @xcrawl/cli map https://example.com --limit 100
+npx -y @xcrawl/cli crawl https://example.com --wait
+npx -y @xcrawl/cli status               # account & credits
+```
+
+Shortcut: `xcrawl https://example.com` is equivalent to `xcrawl scrape https://example.com`.
 
 ## API Surface
 

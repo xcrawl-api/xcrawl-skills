@@ -1,8 +1,8 @@
 ---
 name: xcrawl-crawl
 description: Use this skill for XCrawl crawl tasks, including bulk site crawling, crawler rule design, async status polling, and delivery of crawl output for downstream scrape and search workflows.
-allowed-tools: Bash(curl:*) Bash(node:*) Read Write Edit Grep
-metadata: {"version":"1.0.2","openclaw":{"skillKey":"xcrawl-crawl","homepage":"https://www.xcrawl.com/","requires":{"localFiles":["~/.xcrawl/config.json"],"anyBins":["curl","node"]},"apiKeySource":"local_config"}}
+allowed-tools: Bash(curl:*) Bash(node:*) Bash(npx:*) Read Write Edit Grep
+metadata: {"version":"1.0.3","openclaw":{"skillKey":"xcrawl-crawl","homepage":"https://www.xcrawl.com/","requires":{"anyBins":["curl","node"]},"apiKeySource":"local_config_or_env"}}
 ---
 
 # XCrawl Crawl
@@ -12,19 +12,9 @@ metadata: {"version":"1.0.2","openclaw":{"skillKey":"xcrawl-crawl","homepage":"h
 This skill orchestrates full-site or scoped crawling with XCrawl Crawl APIs.
 Default behavior is raw passthrough: return upstream API response bodies as-is.
 
-## Required Local Config
+## API Key Setup
 
-Before using this skill, the user must create a local config file and write `XCRAWL_API_KEY` into it.
-
-Path: `~/.xcrawl/config.json`
-
-```json
-{
-  "XCRAWL_API_KEY": "<your_api_key>"
-}
-```
-
-Read API key from local config file only. Do not require global environment variables.
+Resolved in order: CLI flag `--api-key` → env var `XCRAWL_API_KEY` → `~/.xcrawl/config.json`.
 
 ## Credits and Account Setup
 
@@ -34,8 +24,22 @@ After registration, they can activate the free `1000` credits plan before runnin
 
 ## Tool Permission Policy
 
-Request runtime permissions for `curl` and `node` only.
+Request runtime permissions for `curl`, `node`, and `npx` only.
 Do not request Python, shell helper scripts, or other runtime permissions.
+
+## CLI Usage
+
+```bash
+# Start crawl and poll until done (recommended for simple cases)
+npx -y @xcrawl/cli crawl https://example.com --wait --interval 2000 --wait-timeout 60000
+
+# Start async, get job ID, check later
+npx -y @xcrawl/cli crawl start https://example.com --json
+npx -y @xcrawl/cli crawl status <job-id> --json
+```
+
+**CLI status normalization:** The CLI maps `queued` → `pending` and `running` → `crawling`.
+Direct API responses use `pending` and `crawling` natively.
 
 ## API Surface
 

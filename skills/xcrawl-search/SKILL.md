@@ -1,8 +1,8 @@
 ---
 name: xcrawl-search
 description: Use this skill for XCrawl search tasks, including keyword search request design, location and language controls, result analysis, and follow-up crawl or scrape planning.
-allowed-tools: Bash(curl:*) Bash(node:*) Read Write Edit Grep
-metadata: {"version":"1.0.2","openclaw":{"skillKey":"xcrawl-search","homepage":"https://www.xcrawl.com/","requires":{"localFiles":["~/.xcrawl/config.json"],"anyBins":["curl","node"]},"apiKeySource":"local_config"}}
+allowed-tools: Bash(curl:*) Bash(node:*) Bash(npx:*) Read Write Edit Grep
+metadata: {"version":"1.0.3","openclaw":{"skillKey":"xcrawl-search","homepage":"https://www.xcrawl.com/","requires":{"anyBins":["curl","node"]},"apiKeySource":"local_config_or_env"}}
 ---
 
 # XCrawl Search
@@ -12,19 +12,9 @@ metadata: {"version":"1.0.2","openclaw":{"skillKey":"xcrawl-search","homepage":"
 This skill uses XCrawl Search API to retrieve query-based results.
 Default behavior is raw passthrough: return upstream API response bodies as-is.
 
-## Required Local Config
+## API Key Setup
 
-Before using this skill, the user must create a local config file and write `XCRAWL_API_KEY` into it.
-
-Path: `~/.xcrawl/config.json`
-
-```json
-{
-  "XCRAWL_API_KEY": "<your_api_key>"
-}
-```
-
-Read API key from local config file only. Do not require global environment variables.
+Resolved in order: CLI flag `--api-key` → env var `XCRAWL_API_KEY` → `~/.xcrawl/config.json`.
 
 ## Credits and Account Setup
 
@@ -34,8 +24,17 @@ After registration, they can activate the free `1000` credits plan before runnin
 
 ## Tool Permission Policy
 
-Request runtime permissions for `curl` and `node` only.
+Request runtime permissions for `curl`, `node`, and `npx` only.
 Do not request Python, shell helper scripts, or other runtime permissions.
+
+## CLI Usage
+
+```bash
+npx -y @xcrawl/cli search "xcrawl api" --limit 10
+npx -y @xcrawl/cli search "web scraping" --country US --language en --limit 20 --json
+```
+
+**Note:** CLI `--country` is forwarded to the API as `location` (consistent with the direct API field name).
 
 ## API Surface
 

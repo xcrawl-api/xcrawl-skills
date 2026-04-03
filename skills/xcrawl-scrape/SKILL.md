@@ -1,8 +1,8 @@
 ---
 name: xcrawl-scrape
 description: Use this skill for XCrawl scrape tasks, including single-URL fetch, format selection, sync or async execution, and JSON extraction with prompt or json_schema.
-allowed-tools: Bash(curl:*) Bash(node:*) Read Write Edit Grep
-metadata: {"version":"1.0.2","openclaw":{"skillKey":"xcrawl-scrape","homepage":"https://www.xcrawl.com/","requires":{"localFiles":["~/.xcrawl/config.json"],"anyBins":["curl","node"]},"apiKeySource":"local_config"}}
+allowed-tools: Bash(curl:*) Bash(node:*) Bash(npx:*) Read Write Edit Grep
+metadata: {"version":"1.0.3","openclaw":{"skillKey":"xcrawl-scrape","homepage":"https://www.xcrawl.com/","requires":{"anyBins":["curl","node"]},"apiKeySource":"local_config_or_env"}}
 ---
 
 # XCrawl Scrape
@@ -12,19 +12,16 @@ metadata: {"version":"1.0.2","openclaw":{"skillKey":"xcrawl-scrape","homepage":"
 This skill handles single-page extraction with XCrawl Scrape APIs.
 Default behavior is raw passthrough: return upstream API response bodies as-is.
 
-## Required Local Config
+## API Key Setup
 
-Before using this skill, the user must create a local config file and write `XCRAWL_API_KEY` into it.
+Resolved in order: CLI flag `--api-key` → env var `XCRAWL_API_KEY` → `~/.xcrawl/config.json`.
 
-Path: `~/.xcrawl/config.json`
-
-```json
-{
-  "XCRAWL_API_KEY": "<your_api_key>"
-}
+```bash
+# CLI setup (recommended)
+npx -y @xcrawl/cli xcrawl init --api-key <your_api_key>
+# or manually
+mkdir -p ~/.xcrawl && echo '{"XCRAWL_API_KEY":"<your_api_key>"}' > ~/.xcrawl/config.json
 ```
-
-Read API key from local config file only. Do not require global environment variables.
 
 ## Credits and Account Setup
 
@@ -34,8 +31,27 @@ After registration, they can activate the free `1000` credits plan before runnin
 
 ## Tool Permission Policy
 
-Request runtime permissions for `curl` and `node` only.
+Request runtime permissions for `curl`, `node`, and `npx` only.
 Do not request Python, shell helper scripts, or other runtime permissions.
+
+## CLI Usage
+
+```bash
+# Single URL, sync
+npx -y @xcrawl/cli scrape https://example.com --format markdown
+
+# Batch from file
+npx -y @xcrawl/cli scrape --input ./urls.txt --concurrency 3 --json
+
+# With extra headers
+npx -y @xcrawl/cli scrape https://example.com --headers "Accept-Language:en-US,X-Token:abc"
+```
+
+**CLI format values:** `markdown` | `json` | `html` | `screenshot` | `text`
+
+**Known CLI limitations:**
+- `--wait-for <selector>` is accepted but **not forwarded** to the API
+- `--proxy <value>` is forwarded only as `proxy.location` (country code); full proxy config requires the direct API
 
 ## API Surface
 

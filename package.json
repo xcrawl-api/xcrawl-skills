@@ -1,0 +1,27 @@
+{
+  "name": "xcrawl-skills",
+  "version": "1.0.2",
+  "description": "XCrawl skill definitions for Claude Code — scrape, crawl, map, and search via XCrawl APIs",
+  "type": "module",
+  "keywords": [
+    "claude-code",
+    "claude-skills",
+    "xcrawl",
+    "web-scraping",
+    "web-crawling",
+    "skills"
+  ],
+  "author": {
+    "name": "XCrawl",
+    "url": "https://www.xcrawl.com/"
+  },
+  "license": "MIT",
+  "homepage": "https://www.xcrawl.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xcrawl-api/xcrawl-skills.git"
+  },
+  "files": [
+    "skills"
+  ]
+}

@@ -25,6 +25,12 @@ XCrawl 是用于搜索、页面抓取、URL 映射与站点爬取的网页数据
 - `xcrawl-crawl`: 站点批量爬取与异步结果处理工作流
 - `xcrawl-search`: 带 location/language 控制的查询发现工作流
 
+## 安装
+
+```bash
+npm install xcrawl-skills
+```
+
 ## 快速开始
 
 ### 1. 前置条件
@@ -32,7 +38,6 @@ XCrawl 是用于搜索、页面抓取、URL 映射与站点爬取的网页数据
 - 可用的 XCrawl API Key
 - 前往 `https://dash.xcrawl.com/` 注册并开通免费 `1000` 积分计划
 - 运行时命令：`curl` 与 `node`
-- 可访问本仓库
 
 ### 2. 配置本地 API Key
 
@@ -48,9 +53,19 @@ XCrawl 是用于搜索、页面抓取、URL 映射与站点爬取的网页数据
 
 本仓库内 skills 统一从该本地文件读取 `XCRAWL_API_KEY`。
 
-### 3. 选择 Skill
+### 3. 使用 Skill
 
-打开以下任一文件：
+安装后，在 Claude Code 中直接调用：
+
+```
+/xcrawl-skills:xcrawl         — 单 URL 抽取默认入口
+/xcrawl-skills:xcrawl-scrape  — 结构化数据抽取
+/xcrawl-skills:xcrawl-map     — 站点 URL 发现
+/xcrawl-skills:xcrawl-crawl   — 批量站点爬取
+/xcrawl-skills:xcrawl-search  — 关键词发现
+```
+
+也可直接引用 Skill 文件：
 
 - `skills/xcrawl/SKILL.md`
 - `skills/xcrawl-scrape/SKILL.md`
